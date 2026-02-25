@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Drink — 未来能量饮料</title>
+  <meta name="description" content="以 Apple 风格为参考的炫酷官网：粒子、3D 动画、丝滑滚动交互。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 你也可以换成系统字体，这里给一点点“高级感” -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- 顶部导航（Apple 风格：细、轻、半透明） -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href=" " aria-label="Nova Drink Home">
+        <span class="brand__dot"></span>
+        Nova
+      </a >
+
+      <nav class="nav__links" aria-label="Primary">
+        产品
+        使用
+        功能
+        推广
+      </nav>
+
+      <button class="nav__cta" id="buyBtn">立即体验</button>
+
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <!-- 移动端菜单 -->
+    <div class="nav__drawer" id="drawer" aria-hidden="true">
+      产品
+      使用
+      功能
+      推广
+      <button class="drawer__cta" id="buyBtn2">立即体验</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 粒子层（在最上层但不挡交互） -->
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- HERO：大 Banner + 3D canvas + 视差文案 -->
+    <section class="hero">
+      <div class="hero__bgGlow" aria-hidden="true"></div>
+
+      <!-- 3D 画布：饮料“能量核心” -->
+      <canvas id="scene" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <p class="kicker reveal">新一代 · 未来能量</p >
+        <h1 class="title reveal">
+          Nova Drink<br/>
+          <span class="title__thin">喝下去，世界更清晰。</span>
+        </h1>
+        <p class="subtitle reveal">
+          冷萃风味 × 机能配方 × 低负担。更强专注，更长续航。
+        </p >
+
+        <div class="hero__actions reveal">
+          <button class="btn btn--primary" id="heroPrimary">立即了解</button>
+          <a class="btn btn--ghost" href="#features">看功能</a >
+        </div>
+
+        <div class="hero__meta reveal">
+          <div class="metaCard">
+            <div class="metaCard__num">0</div>
+            <div class="metaCard__label">糖负担更低</div>
+          </div>
+          <div class="metaCard">
+            <div class="metaCard__num">3</div>
+            <div class="metaCard__label">层风味递进</div>
+          </div>
+          <div class="metaCard">
+            <div class="metaCard__num">12h</div>
+            <div class="metaCard__label">清爽尾韵</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrollHint" aria-hidden="true">
+        <div class="scrollHint__dot"></div>
+        <span>向下滚动</span>
+      </div>
+    </section>
+
+    <!-- 分段：Apple 式大留白 + 卡片 + 滚动渐入 -->
+    <section class="section" id="product">
+      <div class="wrap">
+        <h2 class="h2 reveal">一眼高级，入口更高级。</h2>
+        <p class="p reveal">
+          以“清澈能量”为设计语言：少即是多，质感来自细节。
+        </p >
+
+        <div class="grid">
+          <article class="card reveal">
+            <h3>冷萃风味</h3>
+            <p>清爽、干净、无厚重负担。适合长时间办公与学习。</p >
+          </article>
+          <article class="card reveal">
+            <h3>轻负担配方</h3>
+            <p>更易入口的口感结构，让你更愿意持续使用。</p >
+          </article>
+          <article class="card reveal">
+            <h3>高辨识包装</h3>
+            <p>极简几何与金属光泽，让“科技感”自然成立。</p >
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 大图文：滚动时 3D 也会响应 -->
+    <section class="section section--dark" id="use">
+      <div class="wrap split">
+        <div class="split__left">
+          <h2 class="h2 reveal">怎么喝，才更好喝？</h2>
+          <p class="p reveal">
+            冰镇 4–8℃ 口感最干净。运动后/午后/加班前，是最好的时间点。
+          </p >
+
+          <ul class="list reveal">
+            <li><span>①</span> 冰镇后饮用：风味层次更清晰</li>
+            <li><span>②</span> 轻摇 3 次：香气释放更均匀</li>
+            <li><span>③</span> 建议单次 1 罐：保持舒适节奏</li>
+          </ul>
+
+          <div class="pillRow reveal">
+            <span class="pill">学习</span>
+            <span class="pill">加班</span>
+            <span class="pill">健身</span>
+            <span class="pill">通勤</span>
+          </div>
+        </div>
+
+        <div class="split__right reveal">
+          <!-- 一个“玻璃质感”展示框 -->
+          <div class="glass">
+            <div class="glass__title">喝下去的那一刻</div>
+            <div class="glass__big">更专注，更清爽。</div>
+            <div class="glass__sub">Scroll-driven 3D + 粒子层叠加</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能：Apple 风格“规格/亮点” -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2 class="h2 reveal">功能清单，一目了然。</h2>
+
+        <div class="featureRow">
+          <div class="feature reveal">
+            <div class="feature__icon">✦</div>
+            <div class="feature__text">
+              <div class="feature__title">清醒专注</div>
+              <div class="feature__desc">把注意力拉回到最重要的事情上。</div>
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature__icon">⌁</div>
+            <div class="feature__text">
+              <div class="feature__title">顺滑体感</div>
+              <div class="feature__desc">更干净的口感结构，减少“累”的感觉。</div>
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature__icon">◈</div>
+            <div class="feature__text">
+              <div class="feature__title">长尾清爽</div>
+              <div class="feature__desc">尾韵更轻，不压口，不厚重。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs reveal">
+          <div class="spec">
+            <div class="spec__k">容量</div>
+            <div class="spec__v">330ml</div>
+          </div>
+          <div class="spec">
+            <div class="spec__k">饮用建议</div>
+            <div class="spec__v">午后 / 加班前</div>
+          </div>
+          <div class="spec">
+            <div class="spec__k">口感</div>
+            <div class="spec__v">冷萃清爽</div>
+          </div>
+          <div class="spec">
+            <div class="spec__k">风味</div>
+            <div class="spec__v">三层递进</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 推广 CTA -->
+    <section class="section section--cta" id="promo">
+      <div class="wrap cta">
+        <h2 class="h2 reveal">现在开始，用 Nova 打开你的高能模式。</h2>
+        <p class="p reveal">加入体验计划：首单限时礼遇 + 新口味优先试饮。</p >
+        <div class="cta__actions reveal">
+          <button class="btn btn--primary" id="joinBtn">加入体验计划</button>
+          <button class="btn btn--ghost" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="footer__left">
+          <div class="brand brand--footer">
+            <span class="brand__dot"></span> Nova Drink
+          </div>
+          <div class="footer__fine">© <span id="year"></span> Nova. All rights reserved.</div>
+        </div>
+        <div class="footer__right">
+          返回顶部
+          功能
+          体验计划
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 依赖：GSAP(滚动动画)、Three.js(3D)、tsParticles(粒子) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+
+  <script src="./main.js"></script>
+</body>
+</html>
